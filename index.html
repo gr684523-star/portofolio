@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Gilang Ramadhan | Portofolio Personal</title>
+  <meta name="description" content="Portofolio personal Muhammad Gilang Ramadhan, Sarjana Farmasi (S.Farm) & Junior Web Developer dengan tema luar angkasa interaktif.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            space: {
+              950: '#030712',
+              900: '#0b1120',
+              850: '#0f172a',
+              800: '#1e293b',
+              blue: '#3b82f6',
+              cyan: '#06b6d4',
+              purple: '#8b5cf6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Cosmic Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#030712] text-slate-100 selection:bg-blue-600 selection:text-white relative">
+
+  <!-- POV SWITCHER (PENGALIH TAMPILAN LAPTOP & HP) -->
+  <aside class="pov-switcher-container" aria-label="Pengalih Mode POV">
+    <div class="pov-switcher">
+      <button type="button" id="btn-pov-laptop" class="pov-btn active" title="Tampilan Layar Penuh (POV Laptop)">
+        <i class="fa-solid fa-laptop text-xs"></i>
+        <span>POV Laptop</span>
+      </button>
+      <button type="button" id="btn-pov-hp" class="pov-btn" title="Simulator HP Interaktif (POV HP)">
+        <i class="fa-solid fa-mobile-screen-button text-xs"></i>
+        <span>POV HP</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CANVAS BACKGROUND BINTANG & METEOR -->
+  <canvas id="space-canvas"></canvas>
+
+  <!-- NEBULA GLOW BACKGROUNDS -->
+  <div class="nebula-glow nebula-1"></div>
+  <div class="nebula-glow nebula-2"></div>
+  <div class="nebula-glow nebula-3"></div>
+
+  <!-- MAIN PAGE WRAPPER (RESPONSIVE CONTAINER FOR BOTH POVS) -->
+  <div id="page-wrapper" class="relative z-10 w-full min-h-screen">
+
+  <!-- FLOATING NAVBAR MELAYANG DI TENGAH ATAS DENGAN EFEK GLOW BIRU -->
+  <header class="floating-navbar-container">
+    <nav class="floating-navbar" aria-label="Navigasi Utama">
+      <!-- Brand / Logo -->
+      <a href="#home" class="nav-brand">
+        <div class="nav-brand-icon">
+          <i class="fa-solid fa-satellite-dish text-white"></i>
+        </div>
+        <span class="text-white font-semibold tracking-wide">Cosmic<span class="text-sky-400">.Dev</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active"><i class="fa-solid fa-house-chimney text-xs mr-1 opacity-70"></i> Beranda</a></li>
+        <li><a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut text-xs mr-1 opacity-70"></i> Tentang</a></li>
+        <li><a href="#education" class="nav-link"><i class="fa-solid fa-graduation-cap text-xs mr-1 opacity-70"></i> Pendidikan</a></li>
+        <li><a href="#stats" class="nav-link"><i class="fa-solid fa-chart-simple text-xs mr-1 opacity-70"></i> Statistik</a></li>
+        <li><a href="#projects" class="nav-link"><i class="fa-solid fa-rocket text-xs mr-1 opacity-70"></i> Proyek</a></li>
+      </ul>
+
+      <!-- CTA Contact Button & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="nav-contact-btn">
+          <span>Kontak</span>
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-toggle" class="mobile-toggle focus:outline-none" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 pt-20 sm:pt-28 md:pt-36">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+        
+        <!-- Left Column: Big Headline & Intro -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-6">
+          <!-- Cosmic Status Badge -->
+          <div class="inline-block">
+            <div class="cosmic-badge">
+              <span class="pulse-dot"></span>
+              <span class="text-xs sm:text-sm">Sarjana S1 Farmasi &bull; Junior Developer</span>
+            </div>
+          </div>
+
+          <!-- Big Name with Glow -->
+          <div class="space-y-1 sm:space-y-2">
+            <p class="text-sky-400 font-medium tracking-widest uppercase text-xs sm:text-sm">
+              <i class="fa-solid fa-shuttle-space mr-1.5"></i> Halo, Selamat Datang di Portofolio Saya
+            </p>
+            <h1 class="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight break-words">
+              <span class="text-white block sm:inline">MUHAMMAD</span> 
+              <span class="text-gradient-cosmic text-glow-blue block sm:inline">GILANG RAMADHAN</span>
+            </h1>
+          </div>
+
+          <!-- Dynamic Typing Role -->
+          <div class="text-lg sm:text-2xl md:text-3xl font-medium text-slate-300 flex items-center justify-center lg:justify-start">
+            <span class="text-slate-400 mr-2 text-sm sm:text-base">Fokus:</span>
+            <span id="typing-text" class="text-gradient-space font-semibold font-display"></span>
+            <span class="typing-cursor">&nbsp;</span>
+          </div>
+
+          <!-- Description -->
+          <p class="text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Sarjana S1 Farmasi dengan ketertarikan mendalam dan komitmen tinggi dalam dunia teknologi serta pengembangan web modern. Memadukan presisi analitis dunia farmasi dengan kreativitas koding untuk menghadirkan antarmuka digital yang interaktif, bersih, dan berkinerja tinggi.
+          </p>
+
+          <!-- Buttons Action -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-2 sm:pt-4">
+            <a href="#about" class="btn-cosmic-primary text-center">
+              <i class="fa-solid fa-compass"></i>
+              <span>Jelajahi Profil</span>
+            </a>
+            <a href="https://wa.me/6282118838505" target="_blank" rel="noopener noreferrer" class="btn-cosmic-secondary text-center hover:border-emerald-400 group">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-lg group-hover:scale-110 transition-transform"></i>
+              <span class="text-white">WhatsApp</span>
+            </a>
+            <a href="https://instagram.com/gilangra07_" target="_blank" rel="noopener noreferrer" class="btn-cosmic-secondary text-center hover:border-pink-400 group">
+              <i class="fa-brands fa-instagram text-pink-400 text-lg group-hover:scale-110 transition-transform"></i>
+              <span class="text-white">@gilangra07_</span>
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="pt-4 sm:pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="text-xl sm:text-2xl font-bold font-display text-sky-400">100%</p>
+              <p class="text-[11px] sm:text-xs text-slate-400">Semangat Belajar</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold font-display text-indigo-400">Modern</p>
+              <p class="text-[11px] sm:text-xs text-slate-400">Tech Stack</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold font-display text-teal-400">Aktif</p>
+              <p class="text-[11px] sm:text-xs text-slate-400">Kolaborasi & Ide</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Profile Photo with Cosmic Effects -->
+        <div class="lg:col-span-5 flex justify-center w-full px-2 sm:px-0">
+          <div class="relative w-full max-w-[270px] sm:max-w-xs md:max-w-sm flex items-center justify-center">
+            
+            <!-- Cosmic Rings & Glow Background -->
+            <div class="absolute -inset-2 sm:-inset-4 rounded-3xl bg-gradient-to-tr from-blue-600/35 via-sky-500/20 to-purple-600/35 blur-2xl opacity-75 animate-pulse"></div>
+            <div class="absolute inset-0 rounded-3xl border border-sky-400/40 shadow-[0_0_25px_rgba(56,189,248,0.25)] pointer-events-none"></div>
+
+            <!-- Profile Photo Card -->
+            <div class="floating-element relative z-10 w-full cosmic-card rounded-3xl border border-sky-400/40 overflow-hidden shadow-2xl backdrop-blur-xl bg-slate-950/80 group">
+              
+              <!-- Image Container -->
+              <div class="relative w-full aspect-[4/5] overflow-hidden bg-slate-900">
+                <img 
+                  src="profile.jpg" 
+                  alt="Muhammad Gilang Ramadhan, S.Farm" 
+                  class="w-full h-full object-cover object-top filter brightness-95 contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                
+                <!-- Cosmic Gradient Overlay on Bottom of Image -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/30 to-transparent"></div>
+                
+                <!-- Floating Status Badge inside Photo -->
+                <div class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-slate-900/85 backdrop-blur-md border border-sky-400/50 text-sky-300 shadow-lg shadow-sky-500/30">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>S.Farm &bull; Dev</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Information Footer of Card -->
+              <div class="p-3.5 sm:p-5 relative z-10 -mt-6 bg-gradient-to-b from-transparent via-slate-950/95 to-slate-950 border-t border-sky-500/20">
+                <div class="flex items-center justify-between mb-1.5">
+                  <div>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white">M. Gilang Ramadhan</h3>
+                    <p class="text-[11px] sm:text-xs text-sky-400 font-medium">Sarjana Farmasi &bull; Junior Developer</p>
+                  </div>
+                  <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600/30 border border-sky-400/40 flex items-center justify-center text-sky-300 text-xs sm:text-sm shadow-md shadow-sky-500/30 flex-shrink-0">
+                    <i class="fa-solid fa-code"></i>
+                  </div>
+                </div>
+
+                <!-- Mini Skill Badges -->
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-blue-950/80 border border-blue-500/30 text-blue-300">
+                    <i class="fa-brands fa-react mr-1 text-sky-400"></i> React
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-blue-950/80 border border-cyan-500/30 text-cyan-300">
+                    <i class="fa-brands fa-js mr-1 text-yellow-400"></i> JavaScript
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-purple-950/80 border border-purple-500/30 text-purple-300">
+                    <i class="fa-solid fa-notes-medical mr-1 text-teal-400"></i> Health-Tech
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-500/30 text-xs font-semibold text-sky-400 uppercase tracking-widest mb-3">
+            <i class="fa-solid fa-user-astronaut"></i> Profil Pribadi
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            Tentang <span class="text-gradient-cosmic text-glow-blue">M. Gilang Ramadhan</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            Mengenal lebih dekat perjalanan, kepribadian, dan perpaduan antara latar belakang farmasi dengan ketertarikan di dunia teknologi & koding.
+          </p>
+        </div>
+
+        <!-- About Card Grid -->
+        <div class="cosmic-card p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Left: Profile Avatar with Orbital Ring Animation -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="avatar-orbit-container">
+                <!-- Orbit Ring 1 -->
+                <div class="orbit-ring orbit-1">
+                  <div class="orbit-planet"></div>
+                </div>
+                <!-- Orbit Ring 2 -->
+                <div class="orbit-ring orbit-2">
+                  <div class="orbit-planet-purple"></div>
+                </div>
+
+                <!-- Profile Image Frame -->
+                <div class="profile-img-wrapper group relative overflow-hidden">
+                  <img 
+                    src="profile.jpg" 
+                    alt="Muhammad Gilang Ramadhan, S.Farm" 
+                    class="w-full h-full object-cover object-top rounded-full filter brightness-95 group-hover:scale-110 transition-transform duration-500 ease-out"
+                  />
+                  <!-- Inner Subtle Glow Rim -->
+                  <div class="absolute inset-0 rounded-full border-2 border-sky-400/30 pointer-events-none"></div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="flex items-center gap-3 mt-8">
+                <a href="https://wa.me/6282118838505" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-emerald-400 hover:text-white hover:bg-emerald-600 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-500/40 transition-all" title="WhatsApp: 082118838505">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
+                <a href="https://instagram.com/gilangra07_" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-pink-400 hover:text-white hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:border-pink-400 hover:shadow-lg hover:shadow-pink-500/40 transition-all" title="Instagram: @gilangra07_">
+                  <i class="fa-brands fa-instagram text-lg"></i>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400 hover:shadow-lg hover:shadow-sky-500/30 transition-all" title="GitHub">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-500/30 transition-all" title="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Bio & Key Personal Details -->
+            <div class="lg:col-span-7 space-y-6 text-slate-300">
+              <h3 class="text-2xl sm:text-3xl font-display font-bold text-white">
+                Menghubungkan Ketelitian Sains Farmasi dengan Dunia Teknologi Digital 🌌
+              </h3>
+              
+              <p class="leading-relaxed text-sm sm:text-base text-slate-300">
+                Halo! Saya <strong class="text-white font-semibold">Muhammad Gilang Ramadhan</strong>, seorang lulusan <strong class="text-sky-300 font-semibold">Sarjana S1 Farmasi (S.Farm)</strong> yang memiliki komitmen kuat untuk berkembang di bidang rekayasa perangkat lunak dan pengembangan web modern.
+              </p>
+
+              <p class="leading-relaxed text-sm sm:text-base text-slate-400">
+                Pendidikan farmasi telah mengasah kemampuan berpikir analitis, pemecahan masalah secara terstruktur, dan disiplin tinggi pada akurasi. Ketika mengarahkan minat pada teknologi, saya menemukan semangat baru dalam membangun antarmuka web interaktif, menulis kode yang bersih, serta mengeksplorasi potensi digitalisasi informasi kesehatan (<em>Health-Tech</em>).
+              </p>
+
+              <!-- Personal Fact Matrix -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-3.5 rounded-xl bg-slate-900/60 border border-blue-500/20 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-sky-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Pendidikan</p>
+                    <p class="text-sm font-semibold text-white">S1 Farmasi &bull; Univ. Islam Bandung</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900/60 border border-blue-500/20 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-briefcase"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Status Pekerjaan</p>
+                    <p class="text-sm font-semibold text-emerald-400">Tersedia untuk Magang / Junior</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900/60 border border-blue-500/20 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Domisili</p>
+                    <p class="text-sm font-semibold text-white">Indonesia</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900/60 border border-blue-500/20 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-fire"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Fokus & Minat</p>
+                    <p class="text-sm font-semibold text-white">Web Dev, Health-Tech, UI/UX</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick action -->
+              <div class="pt-2 flex items-center gap-4">
+                <a href="#contact" class="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 font-semibold text-sm transition-all group">
+                  <span>Mari terhubung lebih jauh</span>
+                  <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIWAYAT PENDIDIKAN (EDUCATION SECTION) -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-5xl mx-auto">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-500/30 text-xs font-semibold text-sky-400 uppercase tracking-widest mb-3">
+            <i class="fa-solid fa-graduation-cap"></i> Jejak Langkah Belajar
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            Riwayat <span class="text-gradient-cosmic text-glow-blue">Pendidikan</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            Fondasi akademik dan program sertifikasi yang membangun pemahaman rekayasa logika dan pengembangan perangkat lunak.
+          </p>
+        </div>
+
+        <!-- Constellation Timeline -->
+        <div class="education-timeline">
+          
+          <!-- Item 1: Pendidikan Tinggi / Universitas S1 Farmasi -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="cosmic-card p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h3 class="text-xl font-bold font-display text-white flex items-center gap-2">
+                  <span class="text-sky-400"><i class="fa-solid fa-graduation-cap"></i></span>
+                  S1 Farmasi (Sarjana Farmasi / S.Farm)
+                </h3>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-950 border border-sky-400/40 text-sky-300 self-start sm:self-auto">
+                  Sarjana S1 Farmasi
+                </span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-2">
+                Fakultas Farmasi &mdash; Universitas Islam Bandung (UNISBA)
+              </p>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Menempuh pendidikan sarjana farmasi yang melatih kemampuan analisis ilmiah mendalam, metodologi penelitian, farmakologi, formulasi dan teknologi sediaan, serta evaluasi data kuantitatif dan sistem manajemen informasi farmasi.
+              </p>
+              <!-- Tags / Achievement -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-sky-300">Gelar: Sarjana Farmasi (S.Farm)</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-slate-300">Riset & Analisis Data</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-slate-300">Skripsi & Uji Laboratorium</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Bootcamp & Pembelajaran Web Development -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="cosmic-card p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h3 class="text-xl font-bold font-display text-white flex items-center gap-2">
+                  <span class="text-purple-400"><i class="fa-solid fa-laptop-code"></i></span>
+                  Pelatihan Web Development & Pemrograman Modern
+                </h3>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-purple-950 border border-purple-400/40 text-purple-300 self-start sm:self-auto">
+                  Eksplorasi & Sertifikasi
+                </span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-2">
+                Belajar Mandiri, Bootcamp & Sertifikasi Online (Dicoding / FreeCodeCamp / Online Course)
+              </p>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Mendalami arsitektur web modern, fundamental JavaScript (ES6+), responsive web styling dengan Tailwind CSS & CSS3, pengembangan komponen antarmuka dengan React.js, serta version control menggunakan Git & GitHub.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-purple-300">Frontend & React.js</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-slate-300">Clean Code & UI/UX</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-slate-300">Portofolio Proyek Mandiri</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: SMA Negeri 1 Pamanukan (MIPA / IPA) -->
+          <div class="timeline-item mb-0">
+            <div class="timeline-dot"></div>
+            <div class="cosmic-card p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h3 class="text-xl font-bold font-display text-white flex items-center gap-2">
+                  <span class="text-emerald-400"><i class="fa-solid fa-school"></i></span>
+                  SMA Negeri 1 Pamanukan
+                </h3>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 border border-emerald-400/40 text-emerald-300 self-start sm:self-auto">
+                  Jurusan MIPA / IPA
+                </span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-2">
+                Pendidikan Menengah Atas &mdash; SMAN 1 Pamanukan, Subang
+              </p>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Menempuh pendidikan menengah atas pada peminatan Matematika dan Ilmu Pengetahuan Alam (MIPA). Membangun fondasi penalaran logis, analitis sains, serta keterlibatan aktif dalam kerja sama tim dan organisasi sekolah.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-emerald-300">Peminatan MIPA</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-slate-300">Penalaran Logis & Sains</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-900 border border-slate-700 text-slate-300">Organisasi Siswa</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATISTIK & PENGALAMAN (STATS SECTION) -->
+    <section id="stats" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-500/30 text-xs font-semibold text-sky-400 uppercase tracking-widest mb-3">
+            <i class="fa-solid fa-chart-line"></i> Statistik & Metrik
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            Pengalaman & <span class="text-gradient-cosmic text-glow-blue">Statistik</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            Ringkasan data numerik dari dedikasi, latihan kode, dan eksplorasi teknologi yang telah saya capai.
+          </p>
+        </div>
+
+        <!-- 4 Stat Counter Boxes -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-16">
+          
+          <!-- Stat 1 -->
+          <div class="stat-box">
+            <div class="text-sky-400 text-2xl mb-2">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <div class="stat-number" data-target="15" data-suffix="+">0</div>
+            <h4 class="text-white font-semibold text-sm sm:text-base mb-1">Proyek Selesai</h4>
+            <p class="text-xs text-slate-400">Web app, landing page & tools</p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-box">
+            <div class="text-indigo-400 text-2xl mb-2">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div class="stat-number" data-target="1" data-suffix="+ Thn">0</div>
+            <h4 class="text-white font-semibold text-sm sm:text-base mb-1">Pengalaman Koding</h4>
+            <p class="text-xs text-slate-400">Eksplorasi & pemecahan masalah</p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-box">
+            <div class="text-cyan-400 text-2xl mb-2">
+              <i class="fa-solid fa-cubes-stacked"></i>
+            </div>
+            <div class="stat-number" data-target="12" data-suffix="+">0</div>
+            <h4 class="text-white font-semibold text-sm sm:text-base mb-1">Teknologi & Tools</h4>
+            <p class="text-xs text-slate-400">Framework, library & database</p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-box">
+            <div class="text-purple-400 text-2xl mb-2">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <div class="stat-number" data-target="350" data-suffix="+">0</div>
+            <h4 class="text-white font-semibold text-sm sm:text-base mb-1">Cangkir Kopi</h4>
+            <p class="text-xs text-slate-400">Menemani ribuan baris kode</p>
+          </div>
+
+        </div>
+
+        <!-- Technical Skills / Constellation Grid -->
+        <div class="cosmic-card p-6 sm:p-10">
+          <div class="flex items-center justify-between mb-8 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold font-display text-white">
+                Keahlian & Teknologi Utama
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Tools yang saya gunakan untuk mewujudkan konsep menjadi produk digital</p>
+            </div>
+            <span class="hidden sm:inline-block text-xs font-mono text-sky-400">
+              <i class="fa-solid fa-circle-nodes mr-1"></i> Tech Arsenal
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+            
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-html5 text-orange-500 text-lg"></i>
+              <span class="font-medium">HTML5</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-css3-alt text-blue-500 text-lg"></i>
+              <span class="font-medium">CSS3</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-square-js text-yellow-400 text-lg"></i>
+              <span class="font-medium">JavaScript</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-react text-sky-400 text-lg"></i>
+              <span class="font-medium">React.js</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-solid fa-wind text-teal-400 text-lg"></i>
+              <span class="font-medium">Tailwind CSS</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-node-js text-green-500 text-lg"></i>
+              <span class="font-medium">Node.js</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-git-alt text-red-500 text-lg"></i>
+              <span class="font-medium">Git & GitHub</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-solid fa-database text-sky-300 text-lg"></i>
+              <span class="font-medium">MySQL / Mongo</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-figma text-purple-400 text-lg"></i>
+              <span class="font-medium">Figma UI/UX</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-solid fa-network-wired text-indigo-400 text-lg"></i>
+              <span class="font-medium">REST API</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-brands fa-python text-yellow-300 text-lg"></i>
+              <span class="font-medium">Python Dasar</span>
+            </div>
+
+            <div class="skill-pill justify-center">
+              <i class="fa-solid fa-cloud-arrow-up text-cyan-400 text-lg"></i>
+              <span class="font-medium">Vercel / Netlify</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION PROYEK UNGGULAN (PORTFOLIO SHOWCASE) -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-500/30 text-xs font-semibold text-sky-400 uppercase tracking-widest mb-3">
+            <i class="fa-solid fa-rocket"></i> Karya & Eksplorasi
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            Proyek <span class="text-gradient-cosmic text-glow-blue">Unggulan</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            Beberapa hasil proyek praktikum, tugas akhir, dan eksplorasi mandiri yang telah saya bangun.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Proyek 1 -->
+          <div class="cosmic-card flex flex-col justify-between group">
+            <div>
+              <!-- Project Preview Image / Visual Canvas -->
+              <div class="h-48 bg-gradient-to-tr from-slate-900 via-blue-950 to-indigo-950 border-b border-blue-500/20 flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px] opacity-30"></div>
+                <i class="fa-solid fa-cart-shopping text-5xl text-sky-400/80 group-hover:scale-110 transition-transform duration-300"></i>
+                <span class="absolute top-3 right-3 px-2 py-1 rounded-md text-[10px] font-mono bg-blue-900/80 text-sky-300 border border-blue-400/30">
+                  Fullstack Web
+                </span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold font-display text-white mb-2 group-hover:text-sky-300 transition-colors">
+                  CosmoShop - Toko Online Interaktif
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                  Platform e-commerce dengan keranjang belanja dinamis, sistem filter kategori produk, dan simulasi checkout responsif.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-sky-300 border border-sky-900">React</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-sky-300 border border-sky-900">Tailwind</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-sky-300 border border-sky-900">REST API</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80">
+              <a href="#" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 pt-3">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo Live
+              </a>
+              <a href="#" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 pt-3">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </div>
+
+          <!-- Proyek 2 -->
+          <div class="cosmic-card flex flex-col justify-between group">
+            <div>
+              <div class="h-48 bg-gradient-to-tr from-slate-900 via-indigo-950 to-purple-950 border-b border-purple-500/20 flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(#c084fc_1px,transparent_1px)] [background-size:12px_12px] opacity-30"></div>
+                <i class="fa-solid fa-cloud-sun text-5xl text-purple-400/80 group-hover:scale-110 transition-transform duration-300"></i>
+                <span class="absolute top-3 right-3 px-2 py-1 rounded-md text-[10px] font-mono bg-purple-900/80 text-purple-300 border border-purple-400/30">
+                  API & Weather
+                </span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold font-display text-white mb-2 group-hover:text-purple-300 transition-colors">
+                  AstroWeather - Realtime Weather Forecast
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                  Aplikasi cuaca interaktif dengan integrasi OpenWeatherMap API, geolokasi pengguna otomatis, dan visual latar belakang dinamis sesuai cuaca.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-purple-300 border border-purple-900">JavaScript</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-purple-300 border border-purple-900">API Integration</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-purple-300 border border-purple-900">CSS3</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80">
+              <a href="#" class="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1.5 pt-3">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo Live
+              </a>
+              <a href="#" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 pt-3">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </div>
+
+          <!-- Proyek 3 -->
+          <div class="cosmic-card flex flex-col justify-between group">
+            <div>
+              <div class="h-48 bg-gradient-to-tr from-slate-900 via-sky-950 to-teal-950 border-b border-teal-500/20 flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(#2dd4bf_1px,transparent_1px)] [background-size:12px_12px] opacity-30"></div>
+                <i class="fa-solid fa-list-check text-5xl text-teal-400/80 group-hover:scale-110 transition-transform duration-300"></i>
+                <span class="absolute top-3 right-3 px-2 py-1 rounded-md text-[10px] font-mono bg-teal-900/80 text-teal-300 border border-teal-400/30">
+                  Productivity App
+                </span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold font-display text-white mb-2 group-hover:text-teal-300 transition-colors">
+                  OrbitTask - Manajemen Tugas Mahasiswa
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                  Aplikasi pencatat tugas berbasis Kanban board dengan status drag-and-drop, penyimpanan LocalStorage, dan pengingat deadline.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-teal-300 border border-teal-900">React</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-teal-300 border border-teal-900">LocalStorage</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] bg-slate-900 text-teal-300 border border-teal-900">Tailwind</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80">
+              <a href="#" class="text-xs font-semibold text-teal-400 hover:text-teal-300 flex items-center gap-1.5 pt-3">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo Live
+              </a>
+              <a href="#" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 pt-3">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION HUBUNGI SAYA (CONTACT) -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="cosmic-card p-8 sm:p-12 relative overflow-hidden border-blue-500/40">
+          <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-500/30 text-xs font-semibold text-sky-400 uppercase tracking-widest mb-3">
+              <i class="fa-solid fa-satellite"></i> Transmisi Komunikasi
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+              Mari <span class="text-gradient-cosmic text-glow-blue">Terhubung & Berkolaborasi</span>
+            </h2>
+            <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-lg mx-auto">
+              Punya ide proyek menarik, tawaran magang, atau sekadar ingin berbincang seputar dunia teknologi? Pintu komunikasi saya selalu terbuka!
+            </p>
+          </div>
+
+          <!-- Direct Quick Contact Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-8">
+            <a href="https://wa.me/6282118838505" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-500/20 transition-all flex items-center gap-3.5 group">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <p class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">WhatsApp Langsung</p>
+                <p class="text-sm font-bold text-white">0821-1883-8505</p>
+                <p class="text-[11px] text-slate-400">Klik untuk chat langsung &rarr;</p>
+              </div>
+            </a>
+
+            <a href="https://instagram.com/gilangra07_" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-pink-950/40 border border-pink-500/40 hover:border-pink-400 hover:shadow-lg hover:shadow-pink-500/20 transition-all flex items-center gap-3.5 group">
+              <div class="w-12 h-12 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div>
+                <p class="text-xs text-pink-400 font-semibold uppercase tracking-wider">Instagram</p>
+                <p class="text-sm font-bold text-white">@gilangra07_</p>
+                <p class="text-[11px] text-slate-400">Follow & kirim DM &rarr;</p>
+              </div>
+            </a>
+          </div>
+
+          <form onsubmit="event.preventDefault(); const name=document.getElementById('c-name').value; const subj=document.getElementById('c-subj').value; const msg=document.getElementById('c-msg').value; const text='Halo Gilang, saya ' + name + ' (' + subj + '). ' + msg; window.open('https://wa.me/6282118838505?text=' + encodeURIComponent(text), '_blank');" class="space-y-4 max-w-xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Nama Lengkap</label>
+                <input type="text" id="c-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Alamat Email</label>
+                <input type="email" id="c-email" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Subjek</label>
+              <input type="text" id="c-subj" required placeholder="Peluang Kerja / Proyek Kolaborasi" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all">
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Pesan Anda</label>
+              <textarea id="c-msg" rows="4" required placeholder="Tuliskan pesan atau detail penawaran Anda di sini..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-all"></textarea>
+            </div>
+
+            <div class="pt-2 text-center">
+              <button type="submit" class="btn-cosmic-primary w-full sm:w-auto">
+                <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                <span>Kirim Pesan via WhatsApp</span>
+              </button>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/80 py-8 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-slate-400">
+        <i class="fa-solid fa-satellite text-sky-400"></i>
+        <span>Dirancang & Dibuat dengan Cinta di Bawah Bintang-Bintang</span>
+      </div>
+      <p>&copy; 2026 Muhammad Gilang Ramadhan, S.Farm. Hak Cipta Dilindungi.</p>
+      <div class="flex items-center gap-4">
+        <a href="#home" class="text-sky-400 hover:text-sky-300 transition-colors">
+          <i class="fa-solid fa-arrow-up mr-1"></i> Kembali ke Atas
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COSMIC AUDIO PLAYER (BLEACHERS - MERRY CHRISTMAS, PLEASE DON'T CALL) -->
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+  <div id="youtube-audio-player" style="position: fixed; bottom: -9999px; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></div>
+
+  <!-- Autoplay helper toast -->
+  <div id="music-toast" class="music-toast cursor-pointer pointer-events-auto" onclick="window.toggleCosmicMusic && window.toggleCosmicMusic()">
+    <i class="fa-solid fa-volume-high text-sky-400 animate-pulse"></i>
+    <span>Klik di sini untuk memutar lagu Bleachers 🎵</span>
+  </div>
+
+  <!-- Floating Music Player Widget -->
+  <div class="music-player-container" id="music-player-btn" title="Klik untuk Putar / Jeda Musik">
+    <div class="music-disc" id="music-disc">
+      <i class="fa-solid fa-play" id="music-disc-icon"></i>
+    </div>
+    <div class="music-info">
+      <span class="music-title">Merry Christmas, Please Don't Call</span>
+      <span class="music-artist">
+        <i class="fa-solid fa-music text-[10px]"></i> Bleachers
+      </span>
+    </div>
+    <div class="equalizer-bars" id="equalizer-bars">
+      <div class="equalizer-bar"></div>
+      <div class="equalizer-bar"></div>
+      <div class="equalizer-bar"></div>
+      <div class="equalizer-bar"></div>
+    </div>
+  </div>
+
+  </div><!-- /#page-wrapper -->
+
+  <!-- YouTube IFrame API for Stream Audio -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- Custom Cosmic Script -->
+  <script src="script.js"></script>
+</body>
+</html>
