@@ -542,6 +542,158 @@ function initPOVSwitcher() {
 }
 
 // ==========================================
+// CERTIFICATE LIGHTBOX MODAL
+// ==========================================
+function initCertificateModal() {
+  const cards = Array.from(document.querySelectorAll('.cert-card'));
+  const modal = document.getElementById('cert-modal');
+  const modalImg = document.getElementById('cert-modal-img');
+  const modalTitle = document.getElementById('cert-modal-title');
+  const modalMeta = document.getElementById('cert-modal-meta');
+  const modalCounter = document.getElementById('cert-modal-counter');
+  const closeBtn = document.getElementById('cert-modal-close');
+  const prevBtn = document.getElementById('cert-modal-prev');
+  const nextBtn = document.getElementById('cert-modal-next');
+
+  if (!cards.length || !modal) return;
+
+  let currentIndex = 0;
+  let hasDragged = false;
+
+  function renderModal(index) {
+    currentIndex = (index + cards.length) % cards.length;
+    const card = cards[currentIndex];
+    if (modalImg) {
+      modalImg.src = card.getAttribute('data-cert-src') || '';
+      modalImg.alt = card.getAttribute('data-cert-title') || 'Sertifikat';
+    }
+    if (modalTitle) modalTitle.textContent = card.getAttribute('data-cert-title') || '';
+    if (modalMeta) modalMeta.innerHTML = card.getAttribute('data-cert-meta') || '';
+    if (modalCounter) modalCounter.textContent = `${currentIndex + 1} / ${cards.length}`;
+  }
+
+  function openModal(index) {
+    renderModal(index);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (hasDragged) return;
+      openModal(idx);
+    });
+  });
+
+  // Horizontal Carousel Controls & Drag-to-Scroll
+  const track = document.getElementById('cert-carousel-track');
+  const scrollPrevBtn = document.getElementById('cert-scroll-prev');
+  const scrollNextBtn = document.getElementById('cert-scroll-next');
+  const dots = Array.from(document.querySelectorAll('.cert-dot'));
+
+  if (track) {
+    function getStepSize() {
+      const firstCard = cards[0];
+      if (!firstCard) return 320;
+      const gap = parseFloat(getComputedStyle(track).gap) || 16;
+      return firstCard.getBoundingClientRect().width + gap;
+    }
+
+    function updateDots() {
+      if (!dots.length) return;
+      const step = getStepSize();
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      let activeIdx = Math.round(track.scrollLeft / step);
+      if (maxScroll > 0 && track.scrollLeft >= maxScroll - 10) {
+        activeIdx = dots.length - 1;
+      }
+      activeIdx = Math.max(0, Math.min(dots.length - 1, activeIdx));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIdx);
+      });
+    }
+
+    if (scrollPrevBtn) {
+      scrollPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        track.scrollBy({ left: -getStepSize(), behavior: 'smooth' });
+      });
+    }
+
+    if (scrollNextBtn) {
+      scrollNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        track.scrollBy({ left: getStepSize(), behavior: 'smooth' });
+      });
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        track.scrollTo({ left: i * getStepSize(), behavior: 'smooth' });
+      });
+    });
+
+    track.addEventListener('scroll', updateDots, { passive: true });
+
+    // Mouse drag support on desktop
+    let isDown = false;
+    let startX = 0;
+    let scrollLeftStart = 0;
+
+    track.addEventListener('mousedown', (e) => {
+      isDown = true;
+      hasDragged = false;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeftStart = track.scrollLeft;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDown = false;
+      setTimeout(() => { hasDragged = false; }, 50);
+    });
+
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const x = e.pageX - track.offsetLeft;
+      const walk = x - startX;
+      if (Math.abs(walk) > 6) {
+        hasDragged = true;
+        e.preventDefault();
+        track.scrollLeft = scrollLeftStart - walk;
+      }
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (prevBtn) prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    renderModal(currentIndex - 1);
+  });
+  if (nextBtn) nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    renderModal(currentIndex + 1);
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') renderModal(currentIndex - 1);
+    if (e.key === 'ArrowRight') renderModal(currentIndex + 1);
+  });
+}
+
+// ==========================================
 // DOCUMENT READY
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -550,4 +702,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initMusicPlayer();
   initPOVSwitcher();
+  initCertificateModal();
 });
